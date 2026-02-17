@@ -1,4 +1,5 @@
 class GameState:
+    #Initialize in setup state
     def __init__(self):
         self.state = "SETUP"
     def is_running(self):
