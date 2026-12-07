@@ -103,14 +103,15 @@ def count_neighbors(grid: np.ndarray, rules: dict) -> np.ndarray:
         shifted = np.roll(np.roll(alive, -dr, axis=0), -dc, axis=1)
 
         # Zero out wrapped edges so cells outside the board are dead
+        # (shifting by -dr pulls the opposite edge around, so clear that row/col)
         if dr == -1:
-            shifted[-1, :] = 0
-        elif dr == 1:
             shifted[0, :] = 0
+        elif dr == 1:
+            shifted[-1, :] = 0
         if dc == -1:
-            shifted[:, -1] = 0
-        elif dc == 1:
             shifted[:, 0] = 0
+        elif dc == 1:
+            shifted[:, -1] = 0
 
         neighbor_count += shifted
 
